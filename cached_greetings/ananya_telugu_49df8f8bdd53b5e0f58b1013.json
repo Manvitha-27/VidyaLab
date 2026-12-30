@@ -1,0 +1,11 @@
+{
+  "name": "Ananya",
+  "language": "Telugu",
+  "text": "హాయ్ Ananya, నేను మీకు ఎలా సహాయం చేయగలను?",
+  "engine": "edge-tts",
+  "model": "edge-tts",
+  "lang_code": null,
+  "voice": "te-IN-ShrutiNeural",
+  "bcp47": "te-IN",
+  "cachedAt": "2026-12-29T15:30:52.467Z"
+}

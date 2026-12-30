@@ -1,0 +1,11 @@
+{
+  "name": "Remix VidyaLab",
+  "description": "A multilingual, grade-adaptive AI tutor for Class 1–12 with interactive doubt labs, narrated visual lessons, voice greetings, and quizzes.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

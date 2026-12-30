@@ -1,0 +1,111 @@
+/**
+ * Phase 0 Security Rules Verification Blueprint for /leaderboard/{studentId}.
+ * Execute with @firebase/rules-unit-testing against the Firestore emulator.
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: '1. Unauthenticated write',
+    auth: null,
+    docId: 'student_a',
+    data: {
+      uid: 'student_a',
+      name: 'Aarav',
+      class: 'Class 5',
+      grade: 5,
+      points: 10,
+      streak: 1,
+      badge: 'Bronze Explorer',
+      lastLoginDate: '2026-12-29',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Unverified email write',
+    auth: {uid: 'student_a', token: {email_verified: false}},
+    docId: 'student_a',
+    data: {uid: 'student_a', name: 'Aarav', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Identity spoofing path mismatch',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'bob',
+    data: {uid: 'bob', name: 'Bob', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Mismatched uid field',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {uid: 'bob', name: 'Alice', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Shadow field injection (PII / privilege)',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {
+      uid: 'alice',
+      name: 'Alice',
+      class: 'Class 5',
+      grade: 5,
+      points: 10,
+      streak: 1,
+      badge: 'Bronze Explorer',
+      lastLoginDate: '2026-12-29',
+      isAdmin: true,
+      email: 'alice@example.com',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. ID poisoning (>128 chars / invalid symbols)',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'bad$id!' + 'a'.repeat(140),
+    data: {uid: 'alice', name: 'Alice', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Class-grade mismatch',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {uid: 'alice', name: 'Alice', class: 'Class 12', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Out-of-bounds grade/points',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {uid: 'alice', name: 'Alice', class: 'Class 5', grade: 5, points: -50, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Invalid lastLoginDate format',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {uid: 'alice', name: 'Alice', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: 'today'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Client-spoofed timestamp',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    data: {uid: 'alice', name: 'Alice', class: 'Class 5', grade: 5, points: 10, streak: 1, badge: 'Bronze Explorer', lastLoginDate: '2026-12-29', createdAt: '2020-01-01T00:00:00Z', updatedAt: '2020-01-01T00:00:00Z'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Immutable field update (createdAt / uid)',
+    auth: {uid: 'alice', token: {email_verified: true}},
+    docId: 'alice',
+    mutation: 'update',
+    patch: {uid: 'other_user'},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Cross-class list scraping',
+    auth: {uid: 'class5_student', token: {email_verified: true}},
+    query: 'where("class", "==", "Class 6")',
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;

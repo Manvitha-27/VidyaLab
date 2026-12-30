@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, non-PII class leaderboard entry for a VidyaLab student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this leaderboard entry.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name shown in the class leaderboard.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "class": {
+          "type": "string",
+          "description": "Class label used for strict class-only leaderboard filtering.",
+          "minLength": 7,
+          "maxLength": 8,
+          "pattern": "^Class ([1-9]|1[0-2])$"
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Numeric class level from 1 through 12."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total earned points."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Consecutive daily login streak."
+        },
+        "badge": {
+          "type": "string",
+          "description": "Current class-tier milestone badge title.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "lastLoginDate": {
+          "type": "string",
+          "description": "Last calendar day login in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "class",
+        "grade",
+        "points",
+        "streak",
+        "badge",
+        "lastLoginDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Class-scoped leaderboard entries without PII (no email, phone, or address)."
+    }
+  }
+}

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-elevated: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-soft: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-ink: #ffffff;
+  --accent-secondary: #0f766e;
+  --accent-secondary-soft: #f0fdfa;
+  --reward: #d97706;
+  --reward-soft: #fef3c7;
+  --radius-card: 8px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+  --font-scale: 1;
+}
+
+.dark {
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --surface-elevated: #172033;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --ink: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --ink-soft: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #172554;
+  --accent-ink: #ffffff;
+  --accent-secondary: #14b8a6;
+  --accent-secondary-soft: #0f292a;
+  --reward: #f59e0b;
+  --reward-soft: #451a03;
+}
+
+/* Tier 1: Class 1–3 — playful, extra-rounded, bright warm pastel accents */
+[data-tier="tier1"] {
+  --canvas: #fffcf5;
+  --surface: #ffffff;
+  --surface-subtle: #fef3e2;
+  --surface-elevated: #ffffff;
+  --border: #f3e0c2;
+  --border-strong: #e5c394;
+  --ink: #271b10;
+  --ink-muted: #5c432c;
+  --ink-soft: #7c5e42;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff1e6;
+  --accent-ink: #ffffff;
+  --accent-secondary: #0284c7;
+  --accent-secondary-soft: #e0f2fe;
+  --reward: #d97706;
+  --reward-soft: #fef3c7;
+  --radius-card: 24px;
+  --radius-btn: 24px;
+  --radius-input: 24px;
+}
+
+.dark[data-tier="tier1"],
+.dark [data-tier="tier1"] {
+  --canvas: #17120d;
+  --surface: #221a13;
+  --surface-subtle: #2e2218;
+  --surface-elevated: #281e16;
+  --border: #3d2e20;
+  --border-strong: #57412d;
+  --ink: #fef6eb;
+  --ink-muted: #e5d2ba;
+  --ink-soft: #bfa382;
+  --accent: #fb923c;
+  --accent-hover: #fdba74;
+  --accent-soft: #431407;
+  --accent-ink: #1a0d05;
+  --accent-secondary: #38bdf8;
+  --accent-secondary-soft: #0c2d42;
+  --reward: #fbbf24;
+  --reward-soft: #451a03;
+}
+
+/* Tier 2: Class 4–5 — warm explorer teal & amber, 16px cards */
+[data-tier="tier2"] {
+  --canvas: #f5fbfa;
+  --surface: #ffffff;
+  --surface-subtle: #e6f4f1;
+  --surface-elevated: #ffffff;
+  --border: #cce5e0;
+  --border-strong: #9ccfc5;
+  --ink: #0e2421;
+  --ink-muted: #2d514c;
+  --ink-soft: #4d736e;
+  --accent: #0f766e;
+  --accent-hover: #0d5d57;
+  --accent-soft: #e6f7f5;
+  --accent-ink: #ffffff;
+  --accent-secondary: #2563eb;
+  --accent-secondary-soft: #eff6ff;
+  --reward: #b45309;
+  --reward-soft: #fef3c7;
+  --radius-card: 16px;
+  --radius-btn: 16px;
+  --radius-input: 16px;
+}
+
+.dark[data-tier="tier2"],
+.dark [data-tier="tier2"] {
+  --canvas: #0d1615;
+  --surface: #142220;
+  --surface-subtle: #1c2f2c;
+  --surface-elevated: #182926;
+  --border: #253d39;
+  --border-strong: #355751;
+  --ink: #edf7f5;
+  --ink-muted: #c2dbd7;
+  --ink-soft: #8cb2ac;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #0b302b;
+  --accent-ink: #042f2e;
+  --accent-secondary: #60a5fa;
+  --accent-secondary-soft: #172554;
+  --reward: #fbbf24;
+  --reward-soft: #451a03;
+}
+
+/* Tier 3: Class 6–12 — sleek academic indigo-slate, 8px panels */
+[data-tier="tier3"] {
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-elevated: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #334155;
+  --ink-soft: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-ink: #ffffff;
+  --accent-secondary: #0f766e;
+  --accent-secondary-soft: #f0fdfa;
+  --reward: #b45309;
+  --reward-soft: #fef3c7;
+  --radius-card: 8px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+}
+
+.dark[data-tier="tier3"],
+.dark [data-tier="tier3"] {
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --surface-elevated: #172033;
+  --border: #243044;
+  --border-strong: #334155;
+  --ink: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --ink-soft: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #172554;
+  --accent-ink: #0b1120;
+  --accent-secondary: #2dd4bf;
+  --accent-secondary-soft: #0f292a;
+  --reward: #fbbf24;
+  --reward-soft: #451a03;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scaled-text {
+  font-size: var(--font-px, 16px);
+  line-height: 1.65;
+}
+
+.tier1-bounce {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+[data-tier="tier1"] .tier1-bounce:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+[data-tier="tier1"] .tier1-bounce:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  margin: 0.65rem 0 !important;
+}
+
+/* Smooth SVG animations inside Video Lessons & Labs */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-dash-flow,
+  .animate-fade-up,
+  .tier1-bounce {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.low-bandwidth *,
+.low-bandwidth *::before,
+.low-bandwidth *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
